@@ -1,0 +1,555 @@
+@import "tailwindcss";
+
+/* ===== TAILWIND THEME CONFIGURATION ===== */
+@theme {
+  /* 
+   * 60-30-10 COLOR RULE
+   * Use these in your Tailwind classes:
+   * 60% = bg-base, text-base-900, etc.
+   * 30% = bg-brand, text-brand, etc.
+   * 10% = bg-action, text-action, etc.
+   */
+
+  /* 60% - BASE Colors (Neutrals) */
+  --color-base: var(--color-base);
+  --color-base-50: var(--color-base-50);
+  --color-base-100: var(--color-base-100);
+  --color-base-200: var(--color-base-200);
+  --color-base-300: var(--color-base-300);
+  --color-base-400: var(--color-base-400);
+  --color-base-500: var(--color-base-500);
+  --color-base-600: var(--color-base-600);
+  --color-base-700: var(--color-base-700);
+  --color-base-800: var(--color-base-800);
+  --color-base-900: var(--color-base-900);
+  --color-base-950: var(--color-base-950);
+
+  /* 30% - BRAND Colors (Blue) */
+  --color-brand: var(--color-brand);
+  --color-brand-light: var(--color-brand-light);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-300: var(--color-brand-300);
+  --color-brand-400: var(--color-brand-400);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+  --color-brand-800: var(--color-brand-800);
+  --color-brand-900: var(--color-brand-900);
+
+  /* 10% - ACTION Colors (Amber) */
+  --color-action: var(--color-action);
+  --color-action-light: var(--color-action-light);
+  --color-action-dark: var(--color-action-dark);
+  --color-action-50: var(--color-action-50);
+  --color-action-100: var(--color-action-100);
+  --color-action-200: var(--color-action-200);
+  --color-action-300: var(--color-action-300);
+  --color-action-400: var(--color-action-400);
+  --color-action-500: var(--color-action-500);
+  --color-action-600: var(--color-action-600);
+  --color-action-700: var(--color-action-700);
+  --color-action-800: var(--color-action-800);
+  --color-action-900: var(--color-action-900);
+
+  /* Legacy aliases for backward compatibility */
+  --color-primary: var(--color-secondary);
+  --color-primary-light: var(--color-secondary-light);
+  --color-primary-dark: var(--color-secondary-dark);
+  --color-primary-50: var(--color-secondary-50);
+  --color-primary-100: var(--color-secondary-100);
+  --color-primary-200: var(--color-secondary-200);
+  --color-primary-300: var(--color-secondary-300);
+  --color-primary-400: var(--color-secondary-400);
+  --color-primary-500: var(--color-secondary-500);
+  --color-primary-600: var(--color-secondary-600);
+  --color-primary-700: var(--color-secondary-700);
+  --color-primary-800: var(--color-secondary-800);
+  --color-primary-900: var(--color-secondary-900);
+
+  --color-neutral-50: var(--color-dominant-50);
+  --color-neutral-100: var(--color-dominant-100);
+  --color-neutral-200: var(--color-dominant-200);
+  --color-neutral-300: var(--color-dominant-300);
+  --color-neutral-400: var(--color-dominant-400);
+  --color-neutral-500: var(--color-dominant-500);
+  --color-neutral-600: var(--color-dominant-600);
+  --color-neutral-700: var(--color-dominant-700);
+  --color-neutral-800: var(--color-dominant-800);
+  --color-neutral-900: var(--color-dominant-900);
+  --color-neutral-950: var(--color-dominant-950);
+
+  --color-success: var(--color-success);
+  --color-success-light: var(--color-success-light);
+  --color-success-dark: var(--color-success-dark);
+
+  --color-warning: var(--color-warning);
+  --color-warning-light: var(--color-warning-light);
+  --color-warning-dark: var(--color-warning-dark);
+
+  --color-error: var(--color-error);
+  --color-error-light: var(--color-error-light);
+  --color-error-dark: var(--color-error-dark);
+
+  --color-info: var(--color-info);
+  --color-info-light: var(--color-info-light);
+  --color-info-dark: var(--color-info-dark);
+
+  /* Font Sizes */
+  --font-size-xs: var(--font-size-xs);
+  --font-size-sm: var(--font-size-sm);
+  --font-size-base: var(--font-size-base);
+  --font-size-lg: var(--font-size-lg);
+  --font-size-xl: var(--font-size-xl);
+  --font-size-2xl: var(--font-size-2xl);
+  --font-size-3xl: var(--font-size-3xl);
+  --font-size-4xl: var(--font-size-4xl);
+  --font-size-5xl: var(--font-size-5xl);
+  --font-size-6xl: var(--font-size-6xl);
+  --font-size-7xl: var(--font-size-7xl);
+
+  /* Font Weights */
+  --font-weight-light: var(--font-weight-light);
+  --font-weight-normal: var(--font-weight-normal);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+  --font-weight-extrabold: var(--font-weight-extrabold);
+
+  /* Font Families */
+  --font-family-sans: var(--font-family-sans);
+  --font-family-heading: var(--font-family-heading);
+  --font-family-mono: var(--font-family-mono);
+
+  /* Line Heights */
+  --line-height-tight: var(--line-height-tight);
+  --line-height-snug: var(--line-height-snug);
+  --line-height-normal: var(--line-height-normal);
+  --line-height-relaxed: var(--line-height-relaxed);
+  --line-height-loose: var(--line-height-loose);
+
+  /* Border Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-full: var(--radius-full);
+
+  /* Shadows */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-inner: var(--shadow-inner);
+
+  /* Transitions */
+  --transition-fast: var(--transition-fast);
+  --transition-base: var(--transition-base);
+  --transition-slow: var(--transition-slow);
+  --transition-spring: var(--transition-spring);
+
+  /* Z-Index */
+  --z-index-dropdown: var(--z-index-dropdown);
+  --z-index-sticky: var(--z-index-sticky);
+  --z-index-fixed: var(--z-index-fixed);
+  --z-index-modal-backdrop: var(--z-index-modal-backdrop);
+  --z-index-modal: var(--z-index-modal);
+  --z-index-popover: var(--z-index-popover);
+  --z-index-tooltip: var(--z-index-tooltip);
+  --z-index-toast: var(--z-index-toast);
+
+  --animate-floatingHero: floatingHero 4s ease-in-out infinite;
+}
+
+/* ===== LIGHT THEME (Default) ===== */
+:root {
+  /* 
+   * 60-30-10 COLOR RULE
+   * 60% = Base (neutrals for backgrounds & text)
+   * 30% = Brand (your brand color for structure)
+   * 10% = Action (CTA color for buttons & highlights)
+   */
+
+  /* --- 60% BASE: Neutrals (Backgrounds, Text, Borders) --- */
+  --color-base: #ffffff;
+  --color-base-50: #fafafa;
+  --color-base-100: #f5f5f5;
+  --color-base-200: #e5e5e5;
+  --color-base-300: #d4d4d4;
+  --color-base-400: #a3a3a3;
+  --color-base-500: #737373;
+  --color-base-600: #525252;
+  --color-base-700: #404040;
+  --color-base-800: #262626;
+  --color-base-900: #171717;
+  --color-base-950: #0a0a0a;
+
+  /* --- 30% BRAND: Teal Cyan (Headers, Cards, Structure) --- */
+  --color-brand: #0891b2;
+  --color-brand-light: #06b6d4;
+  --color-brand-dark: #0e7490;
+  --color-brand-50: #ecfeff;
+  --color-brand-100: #cffafe;
+  --color-brand-200: #a5f3fc;
+  --color-brand-300: #67e8f9;
+  --color-brand-400: #22d3ee;
+  --color-brand-500: #0891b2;
+  --color-brand-600: #0e7490;
+  --color-brand-700: #155e75;
+  --color-brand-800: #164e63;
+  --color-brand-900: #134e4a;
+
+  /* --- 10% ACTION: Amber (Buttons, CTAs, Highlights) --- */
+  --color-action: #f59e0b;
+  --color-action-light: #fbbf24;
+  --color-action-dark: #d97706;
+  --color-action-50: #fffbeb;
+  --color-action-100: #fef3c7;
+  --color-action-200: #fde68a;
+  --color-action-300: #fcd34d;
+  --color-action-400: #fbbf24;
+  --color-action-500: #f59e0b;
+  --color-action-600: #d97706;
+  --color-action-700: #b45309;
+  --color-action-800: #92400e;
+  --color-action-900: #78350f;
+
+  /* --- Semantic Colors (Use sparingly) --- */
+  --color-success: #16a34a;
+  --color-success-light: #dcfce7;
+  --color-success-dark: #15803d;
+  --color-warning: #eab308;
+  --color-warning-light: #fef9c3;
+  --color-warning-dark: #ca8a04;
+  --color-error: #dc2626;
+  --color-error-light: #fee2e2;
+  --color-error-dark: #b91c1c;
+  --color-info: #0891b2;
+  --color-info-light: #cffafe;
+  --color-info-dark: #0e7490;
+
+  /* --- Legacy Aliases (for backward compatibility) --- */
+  --color-primary: var(--color-brand);
+  --color-primary-light: var(--color-brand-light);
+  --color-primary-dark: var(--color-brand-dark);
+  --color-primary-50: var(--color-brand-50);
+  --color-primary-100: var(--color-brand-100);
+  --color-primary-200: var(--color-brand-200);
+  --color-primary-300: var(--color-brand-300);
+  --color-primary-400: var(--color-brand-400);
+  --color-primary-500: var(--color-brand-500);
+  --color-primary-600: var(--color-brand-600);
+  --color-primary-700: var(--color-brand-700);
+  --color-primary-800: var(--color-brand-800);
+  --color-primary-900: var(--color-brand-900);
+
+  --color-secondary: var(--color-brand);
+  --color-secondary-light: var(--color-brand-light);
+  --color-secondary-dark: var(--color-brand-dark);
+  --color-secondary-50: var(--color-brand-50);
+  --color-secondary-100: var(--color-brand-100);
+  --color-secondary-200: var(--color-brand-200);
+  --color-secondary-300: var(--color-brand-300);
+  --color-secondary-400: var(--color-brand-400);
+  --color-secondary-500: var(--color-brand-500);
+  --color-secondary-600: var(--color-brand-600);
+  --color-secondary-700: var(--color-brand-700);
+  --color-secondary-800: var(--color-brand-800);
+  --color-secondary-900: var(--color-brand-900);
+
+  --color-accent: var(--color-action);
+  --color-accent-light: var(--color-action-light);
+  --color-accent-dark: var(--color-action-dark);
+  --color-accent-50: var(--color-action-50);
+  --color-accent-100: var(--color-action-100);
+  --color-accent-200: var(--color-action-200);
+  --color-accent-300: var(--color-action-300);
+  --color-accent-400: var(--color-action-400);
+  --color-accent-500: var(--color-action-500);
+  --color-accent-600: var(--color-action-600);
+  --color-accent-700: var(--color-action-700);
+  --color-accent-800: var(--color-action-800);
+  --color-accent-900: var(--color-action-900);
+
+  --color-neutral-50: var(--color-base-50);
+  --color-neutral-100: var(--color-base-100);
+  --color-neutral-200: var(--color-base-200);
+  --color-neutral-300: var(--color-base-300);
+  --color-neutral-400: var(--color-base-400);
+  --color-neutral-500: var(--color-base-500);
+  --color-neutral-600: var(--color-base-600);
+  --color-neutral-700: var(--color-base-700);
+  --color-neutral-800: var(--color-base-800);
+  --color-neutral-900: var(--color-base-900);
+  --color-neutral-950: var(--color-base-950);
+
+  --color-dominant: var(--color-base);
+  --color-dominant-50: var(--color-base-50);
+  --color-dominant-100: var(--color-base-100);
+  --color-dominant-200: var(--color-base-200);
+  --color-dominant-300: var(--color-base-300);
+  --color-dominant-400: var(--color-base-400);
+  --color-dominant-500: var(--color-base-500);
+  --color-dominant-600: var(--color-base-600);
+  --color-dominant-700: var(--color-base-700);
+  --color-dominant-800: var(--color-base-800);
+  --color-dominant-900: var(--color-base-900);
+  --color-dominant-950: var(--color-base-950);
+
+  /* --- Font Families --- */
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-family-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono: 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+
+  /* --- Font Sizes --- */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+  --font-size-7xl: 4.5rem;
+
+  /* --- Font Weights --- */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* --- Line Heights --- */
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* --- Letter Spacing --- */
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+
+  /* --- Border Radius --- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+
+  /* --- Transitions --- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+  --transition-spring: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* --- Z-Index Scale --- */
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1020;
+  --z-index-fixed: 1030;
+  --z-index-modal-backdrop: 1040;
+  --z-index-modal: 1050;
+  --z-index-popover: 1060;
+  --z-index-tooltip: 1070;
+  --z-index-toast: 1080;
+}
+
+/* ===== DARK THEME ===== */
+[data-theme="dark"],
+.dark {
+  /* 
+   * 60-30-10 COLOR RULE (Dark Mode)
+   * 60% = Base (dark neutrals)
+   * 30% = Brand (blue)
+   * 10% = Action (amber)
+   */
+
+  /* --- 60% BASE: Dark Neutrals --- */
+  --color-base: #0a0a0a;
+  --color-base-50: #171717;
+  --color-base-100: #262626;
+  --color-base-200: #404040;
+  --color-base-300: #525252;
+  --color-base-400: #737373;
+  --color-base-500: #a3a3a3;
+  --color-base-600: #d4d4d4;
+  --color-base-700: #e5e5e5;
+  --color-base-800: #f5f5f5;
+  --color-base-900: #fafafa;
+  --color-base-950: #ffffff;
+
+  /* --- 30% BRAND: Teal Cyan (Adjusted for dark) --- */
+  --color-brand: #06b6d4;
+  --color-brand-light: #22d3ee;
+  --color-brand-dark: #0891b2;
+  --color-brand-50: #134e4a;
+  --color-brand-100: #164e63;
+  --color-brand-200: #155e75;
+  --color-brand-300: #0e7490;
+  --color-brand-400: #0891b2;
+  --color-brand-500: #06b6d4;
+  --color-brand-600: #22d3ee;
+  --color-brand-700: #67e8f9;
+  --color-brand-800: #a5f3fc;
+  --color-brand-900: #cffafe;
+
+  /* --- 10% ACTION: Amber (Adjusted for dark) --- */
+  --color-action: #fbbf24;
+  --color-action-light: #fcd34d;
+  --color-action-dark: #f59e0b;
+  --color-action-50: #78350f;
+  --color-action-100: #92400e;
+  --color-action-200: #b45309;
+  --color-action-300: #d97706;
+  --color-action-400: #f59e0b;
+  --color-action-500: #fbbf24;
+  --color-action-600: #fcd34d;
+  --color-action-700: #fde68a;
+  --color-action-800: #fef3c7;
+  --color-action-900: #fffbeb;
+
+  /* --- Semantic Colors (Adjusted for dark) --- */
+  --color-success: #22c55e;
+  --color-success-light: #14532d;
+  --color-success-dark: #16a34a;
+  --color-warning: #facc15;
+  --color-warning-light: #713f12;
+  --color-warning-dark: #eab308;
+  --color-error: #ef4444;
+  --color-error-light: #7f1d1d;
+  --color-error-dark: #dc2626;
+  --color-info: #06b6d4;
+  --color-info-light: #164e63;
+  --color-info-dark: #0891b2;
+
+  /* --- Legacy Aliases --- */
+  --color-primary: var(--color-brand);
+  --color-primary-light: var(--color-brand-light);
+  --color-primary-dark: var(--color-brand-dark);
+  --color-primary-50: var(--color-brand-50);
+  --color-primary-100: var(--color-brand-100);
+  --color-primary-200: var(--color-brand-200);
+  --color-primary-300: var(--color-brand-300);
+  --color-primary-400: var(--color-brand-400);
+  --color-primary-500: var(--color-brand-500);
+  --color-primary-600: var(--color-brand-600);
+  --color-primary-700: var(--color-brand-700);
+  --color-primary-800: var(--color-brand-800);
+  --color-primary-900: var(--color-brand-900);
+
+  --color-secondary: var(--color-brand);
+  --color-secondary-light: var(--color-brand-light);
+  --color-secondary-dark: var(--color-brand-dark);
+  --color-secondary-50: var(--color-brand-50);
+  --color-secondary-100: var(--color-brand-100);
+  --color-secondary-200: var(--color-brand-200);
+  --color-secondary-300: var(--color-brand-300);
+  --color-secondary-400: var(--color-brand-400);
+  --color-secondary-500: var(--color-brand-500);
+  --color-secondary-600: var(--color-brand-600);
+  --color-secondary-700: var(--color-brand-700);
+  --color-secondary-800: var(--color-brand-800);
+  --color-secondary-900: var(--color-brand-900);
+
+  --color-accent: var(--color-action);
+  --color-accent-light: var(--color-action-light);
+  --color-accent-dark: var(--color-action-dark);
+  --color-accent-50: var(--color-action-50);
+  --color-accent-100: var(--color-action-100);
+  --color-accent-200: var(--color-action-200);
+  --color-accent-300: var(--color-action-300);
+  --color-accent-400: var(--color-action-400);
+  --color-accent-500: var(--color-action-500);
+  --color-accent-600: var(--color-action-600);
+  --color-accent-700: var(--color-action-700);
+  --color-accent-800: var(--color-action-800);
+  --color-accent-900: var(--color-action-900);
+
+  --color-neutral-50: var(--color-base-50);
+  --color-neutral-100: var(--color-base-100);
+  --color-neutral-200: var(--color-base-200);
+  --color-neutral-300: var(--color-base-300);
+  --color-neutral-400: var(--color-base-400);
+  --color-neutral-500: var(--color-base-500);
+  --color-neutral-600: var(--color-base-600);
+  --color-neutral-700: var(--color-base-700);
+  --color-neutral-800: var(--color-base-800);
+  --color-neutral-900: var(--color-base-900);
+  --color-neutral-950: var(--color-base-950);
+
+  --color-dominant: var(--color-base);
+  --color-dominant-50: var(--color-base-50);
+  --color-dominant-100: var(--color-base-100);
+  --color-dominant-200: var(--color-base-200);
+  --color-dominant-300: var(--color-base-300);
+  --color-dominant-400: var(--color-base-400);
+  --color-dominant-500: var(--color-base-500);
+  --color-dominant-600: var(--color-base-600);
+  --color-dominant-700: var(--color-base-700);
+  --color-dominant-800: var(--color-base-800);
+  --color-dominant-900: var(--color-base-900);
+  --color-dominant-950: var(--color-base-950);
+
+  /* --- Shadows (Softer for dark mode) --- */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ===== BASE STYLES ===== */
+
+@keyframes floatingHero{
+  0%, 100%{
+    transform: translate(-10px, -10px);
+  }
+  50%{
+    transform: translate(10px, 7px);
+  }
+}
+
+header {
+  /* transition: background-color var(--transition-base); */
+}
+
+header.scrolled {
+  /* border-bottom: 1px solid var(--color-base-400); */
+  box-shadow: 1px 1px 10px solid var(--color-base-400);
+}
+
+.logo img {
+  transform: translateY(8rem);
+  transition:
+    height 0.3s ease,
+    transform 0.3s ease;
+}
+
+header.scrolled .logo img {
+  transform: translateY(0);
+}
