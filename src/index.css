@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Use class / data-theme attribute for dark mode so toggle controls dark:* classes */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
 /* ===== TAILWIND THEME CONFIGURATION ===== */
 @theme {
   /* 
@@ -10,8 +13,10 @@
    * 10% = bg-action, text-action, etc.
    */
 
+  /* Surface background alias (kept off --color-base so text-base stays font-size: 1rem) */
+  --background-color-base: var(--color-base);
+
   /* 60% - BASE Colors (Neutrals) */
-  --color-base: var(--color-base);
   --color-base-50: var(--color-base-50);
   --color-base-100: var(--color-base-100);
   --color-base-200: var(--color-base-200);
@@ -38,6 +43,7 @@
   --color-brand-700: var(--color-brand-700);
   --color-brand-800: var(--color-brand-800);
   --color-brand-900: var(--color-brand-900);
+  --color-brand-950: var(--color-brand-950);
 
   /* 10% - ACTION Colors (Amber) */
   --color-action: var(--color-action);
@@ -204,6 +210,7 @@
   --color-brand-700: #155e75;
   --color-brand-800: #164e63;
   --color-brand-900: #134e4a;
+  --color-brand-950: #083344;
 
   /* --- 10% ACTION: Amber (Buttons, CTAs, Highlights) --- */
   --color-action: #f59e0b;
@@ -380,138 +387,9 @@
 /* ===== DARK THEME ===== */
 [data-theme="dark"],
 .dark {
-  /* 
-   * 60-30-10 COLOR RULE (Dark Mode)
-   * 60% = Base (dark neutrals)
-   * 30% = Brand (blue)
-   * 10% = Action (amber)
-   */
-
-  /* --- 60% BASE: Dark Neutrals --- */
+  /* Only swap the semantic surface token here; numbered scales stay consistent
+   * (50 = lightest, 950 = darkest) so Tailwind `dark:` variants never double-invert. */
   --color-base: #0a0a0a;
-  --color-base-50: #171717;
-  --color-base-100: #262626;
-  --color-base-200: #404040;
-  --color-base-300: #525252;
-  --color-base-400: #737373;
-  --color-base-500: #a3a3a3;
-  --color-base-600: #d4d4d4;
-  --color-base-700: #e5e5e5;
-  --color-base-800: #f5f5f5;
-  --color-base-900: #fafafa;
-  --color-base-950: #ffffff;
-
-  /* --- 30% BRAND: Teal Cyan (Adjusted for dark) --- */
-  --color-brand: #06b6d4;
-  --color-brand-light: #22d3ee;
-  --color-brand-dark: #0891b2;
-  --color-brand-50: #134e4a;
-  --color-brand-100: #164e63;
-  --color-brand-200: #155e75;
-  --color-brand-300: #0e7490;
-  --color-brand-400: #0891b2;
-  --color-brand-500: #06b6d4;
-  --color-brand-600: #22d3ee;
-  --color-brand-700: #67e8f9;
-  --color-brand-800: #a5f3fc;
-  --color-brand-900: #cffafe;
-
-  /* --- 10% ACTION: Amber (Adjusted for dark) --- */
-  --color-action: #fbbf24;
-  --color-action-light: #fcd34d;
-  --color-action-dark: #f59e0b;
-  --color-action-50: #78350f;
-  --color-action-100: #92400e;
-  --color-action-200: #b45309;
-  --color-action-300: #d97706;
-  --color-action-400: #f59e0b;
-  --color-action-500: #fbbf24;
-  --color-action-600: #fcd34d;
-  --color-action-700: #fde68a;
-  --color-action-800: #fef3c7;
-  --color-action-900: #fffbeb;
-
-  /* --- Semantic Colors (Adjusted for dark) --- */
-  --color-success: #22c55e;
-  --color-success-light: #14532d;
-  --color-success-dark: #16a34a;
-  --color-warning: #facc15;
-  --color-warning-light: #713f12;
-  --color-warning-dark: #eab308;
-  --color-error: #ef4444;
-  --color-error-light: #7f1d1d;
-  --color-error-dark: #dc2626;
-  --color-info: #06b6d4;
-  --color-info-light: #164e63;
-  --color-info-dark: #0891b2;
-
-  /* --- Legacy Aliases --- */
-  --color-primary: var(--color-brand);
-  --color-primary-light: var(--color-brand-light);
-  --color-primary-dark: var(--color-brand-dark);
-  --color-primary-50: var(--color-brand-50);
-  --color-primary-100: var(--color-brand-100);
-  --color-primary-200: var(--color-brand-200);
-  --color-primary-300: var(--color-brand-300);
-  --color-primary-400: var(--color-brand-400);
-  --color-primary-500: var(--color-brand-500);
-  --color-primary-600: var(--color-brand-600);
-  --color-primary-700: var(--color-brand-700);
-  --color-primary-800: var(--color-brand-800);
-  --color-primary-900: var(--color-brand-900);
-
-  --color-secondary: var(--color-brand);
-  --color-secondary-light: var(--color-brand-light);
-  --color-secondary-dark: var(--color-brand-dark);
-  --color-secondary-50: var(--color-brand-50);
-  --color-secondary-100: var(--color-brand-100);
-  --color-secondary-200: var(--color-brand-200);
-  --color-secondary-300: var(--color-brand-300);
-  --color-secondary-400: var(--color-brand-400);
-  --color-secondary-500: var(--color-brand-500);
-  --color-secondary-600: var(--color-brand-600);
-  --color-secondary-700: var(--color-brand-700);
-  --color-secondary-800: var(--color-brand-800);
-  --color-secondary-900: var(--color-brand-900);
-
-  --color-accent: var(--color-action);
-  --color-accent-light: var(--color-action-light);
-  --color-accent-dark: var(--color-action-dark);
-  --color-accent-50: var(--color-action-50);
-  --color-accent-100: var(--color-action-100);
-  --color-accent-200: var(--color-action-200);
-  --color-accent-300: var(--color-action-300);
-  --color-accent-400: var(--color-action-400);
-  --color-accent-500: var(--color-action-500);
-  --color-accent-600: var(--color-action-600);
-  --color-accent-700: var(--color-action-700);
-  --color-accent-800: var(--color-action-800);
-  --color-accent-900: var(--color-action-900);
-
-  --color-neutral-50: var(--color-base-50);
-  --color-neutral-100: var(--color-base-100);
-  --color-neutral-200: var(--color-base-200);
-  --color-neutral-300: var(--color-base-300);
-  --color-neutral-400: var(--color-base-400);
-  --color-neutral-500: var(--color-base-500);
-  --color-neutral-600: var(--color-base-600);
-  --color-neutral-700: var(--color-base-700);
-  --color-neutral-800: var(--color-base-800);
-  --color-neutral-900: var(--color-base-900);
-  --color-neutral-950: var(--color-base-950);
-
-  --color-dominant: var(--color-base);
-  --color-dominant-50: var(--color-base-50);
-  --color-dominant-100: var(--color-base-100);
-  --color-dominant-200: var(--color-base-200);
-  --color-dominant-300: var(--color-base-300);
-  --color-dominant-400: var(--color-base-400);
-  --color-dominant-500: var(--color-base-500);
-  --color-dominant-600: var(--color-base-600);
-  --color-dominant-700: var(--color-base-700);
-  --color-dominant-800: var(--color-base-800);
-  --color-dominant-900: var(--color-base-900);
-  --color-dominant-950: var(--color-base-950);
 
   /* --- Shadows (Softer for dark mode) --- */
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
